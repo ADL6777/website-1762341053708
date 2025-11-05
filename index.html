@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Science</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #9370DB;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        nav {
+            background: #2c3e50;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            margin: 0 0.5rem;
+            border-radius: 5px;
+            background: #34495e;
+            display: inline-block;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        nav a:hover {
+            background: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        .image-container {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Computer Science</h1>
+    </header>
+    
+    <nav>
+        <a href="javascript:void(0)" onclick="showPage('home')">🏠 الرئيسية</a>
+        <a href="javascript:void(0)" onclick="showPage('about')">👥 من نحن</a>
+        <a href="javascript:void(0)" onclick="showPage('content')">📚 المحتوى</a>
+        <a href="javascript:void(0)" onclick="showPage('contact')">📞 تواصل</a>
+    </nav>
+    
+    <main>
+        <!-- الصفحة الرئيسية -->
+        <div id="home" class="page active">
+            <div class="content">
+                
+                <h2>مرحباً بك في Computer Science</h2>
+                <p>علوم الحاسب او Computer Science</p>
+            </div>
+        </div>
+        
+        <!-- صفحة من نحن -->
+        <div id="about" class="page">
+            <div class="content">
+                <h2>من نحن</h2>
+                <p>نحن فريق متخصص في تقديم أفضل الخدمات والمحتوى لزوارنا الكرام. نسعى دائماً لتحقيق التميز والإبداع في كل ما نقدمه.</p>
+                <p>رؤيتنا: أن نكون الخيار الأول والأفضل في مجالنا.</p>
+                <p>رسالتنا: تقديم محتوى وخدمات عالية الجودة تلبي احتياجات وتطلعات عملائنا.</p>
+            </div>
+        </div>
+        
+        <!-- صفحة المحتوى -->
+        <div id="content" class="page">
+            <div class="content">
+                <h2>محتوانا</h2>
+                <p>نقدم مجموعة متنوعة من المحتوى عالي الجودة:</p>
+                <ul style="margin-right: 2rem; margin-top: 1rem;">
+                    <li style="margin-bottom: 0.5rem;">محتوى تعليمي مفيد</li>
+                    <li style="margin-bottom: 0.5rem;">مقالات متخصصة</li>
+                    <li style="margin-bottom: 0.5rem;">موارد قيمة</li>
+                    <li style="margin-bottom: 0.5rem;">تحديثات دورية</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- صفحة التواصل -->
+        <div id="contact" class="page">
+            <div class="content">
+                <h2>تواصل معنا</h2>
+                <p>يسعدنا التواصل معك! يمكنك الوصول إلينا عبر:</p>
+                <div style="margin-top: 1.5rem;">
+                    <p>📧 البريد الإلكتروني: info@example.com</p>
+                    <p>📱 الجوال: +966 XX XXX XXXX</p>
+                    <p>🌐 الموقع: www.example.com</p>
+                    <p>📍 العنوان: الرياض، المملكة العربية السعودية</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>© 2025 Computer Science - جميع الحقوق محفوظة</p>
+    </footer>
+    
+    <script>
+        function showPage(pageId) {
+            // إخفاء جميع الصفحات
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // إظهار الصفحة المحددة
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+            
+            // التمرير للأعلى
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
